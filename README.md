@@ -5,6 +5,11 @@ enrichment pipelines: watch a run live cell-by-cell, inspect any cell's prompt
 and response, triage failures, and track cost — all from the JSONL run log
 accrue emits.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matt-house-e/accrue-ui/main/docs/assets/watch-overview.png" alt="Accrue Watch, Overview tab: a live 5,000-row enrichment run with its pipeline steps, models, produced fields, and cost" width="100%">
+  <br><sub>A 5,000-row run in <b>Accrue Watch</b> -- every step, model, field, and dollar, read live from the run log.</sub>
+</p>
+
 **Status: early release.** 0.1.0 is the first published version; the dashboard
 is built issue-by-issue, so expect gaps — see
 [the issues](https://github.com/matt-house-e/accrue-ui/issues).
@@ -43,6 +48,14 @@ Requires Python 3.10+ and a run log — write one with
 `pipeline.run(..., run_log=True)`.
 
 ## Retrying failed rows
+
+The run grid shows rows x steps as cells filling in live; retries and
+failures show in place:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matt-house-e/accrue-ui/main/docs/assets/watch-datagrid.png" alt="Accrue Watch, run grid in data view: one produced field per step, with retrying and failed cells highlighted in place" width="100%">
+  <br><sub><b>Run grid, data view</b> -- one field per step, filling in as rows complete; retries and failures show in place.</sub>
+</p>
 
 Point the dashboard at the pipeline that produced the run and the triage
 tab's retry buttons go live — one click re-runs just the failed cells
